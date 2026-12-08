@@ -1,0 +1,49 @@
+<section class="hero">
+  <h1><%= shop.name %></h1>
+  <p><%= shop.catchcopy %></p>
+</section>
+
+<section class="news">
+  <h2>お知らせ</h2>
+  <ul>
+    <% news.forEach((n) => { %>
+    <li>
+      <time><%= n.date %></time>
+      <span><%- n.body %></span>
+    </li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="new-items">
+  <h2>新作メニュー</h2>
+  <div class="cards">
+    <% newItems.forEach((item) => { %>
+    <a class="card" href="/menu/<%= item.id %>">
+      <span class="badge new">NEW</span>
+      <strong><%= item.name %></strong>
+      <span class="text"><%= item.description %></span>
+      <span class="price"><%= item.price %>円</span>
+    </a>
+    <% }) %>
+  </div>
+  <p><a class="more" href="/menu">メニューをすべて見る →</a></p>
+</section>
+
+<section class="info">
+  <h2>店舗情報</h2>
+  <dl>
+    <dt>住所</dt>
+    <dd><%= shop.address %></dd>
+    <dt>営業時間</dt>
+    <dd><%= shop.open %> 〜 <%= shop.close %></dd>
+    <dt>定休日</dt>
+    <dd><%= shop.closed %></dd>
+    <dt>設備</dt>
+    <dd>
+      <% shop.features.forEach((feature) => { %>
+      <span class="chip"><%= feature %></span>
+      <% }) %>
+    </dd>
+  </dl>
+</section>

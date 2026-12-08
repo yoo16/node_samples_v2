@@ -1,0 +1,30 @@
+<% if (item) { %>
+<h1><%= item.name %></h1>
+<p class="desc"><%= item.description %></p>
+
+<% const eatIn = Math.floor(item.price * 1.1) %>
+<% const takeout = Math.floor(item.price * 1.08) %>
+<dl>
+  <dt>カテゴリ</dt>
+  <dd><%= category.name %></dd>
+  <dt>本体価格</dt>
+  <dd><%= item.price %>円</dd>
+  <dt>税込（店内）</dt>
+  <dd><%= eatIn %>円</dd>
+  <dt>税込（持ち帰り）</dt>
+  <dd><%= takeout %>円</dd>
+  <dt>評価</dt>
+  <dd class="stars">
+    <% for (let i = 1; i <= 5; i++) { %><%= i <= item.rating ? '★' : '☆' %><% } %>
+  </dd>
+</dl>
+
+<% if (item.soldOut) { %>
+<p class="soldout-note">本日は売り切れです</p>
+<% } %>
+<% } else { %>
+<h1>メニューが見つかりません</h1>
+<p class="desc">指定されたメニューは、ありません。</p>
+<% } %>
+
+<p><a class="back" href="/menu">← メニュー一覧へ</a></p>

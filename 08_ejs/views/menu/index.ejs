@@ -1,0 +1,24 @@
+<h1>メニュー</h1>
+
+<% categories.forEach((category) => { %>
+<section class="menu-group">
+  <h2><%= category.name %></h2>
+  <ul class="menu">
+    <% items.filter((item) => item.category === category.id).forEach((item, index) => { %>
+    <li>
+      <a href="/menu/<%= item.id %>">
+        <span class="no"><%= index + 1 %></span>
+        <span class="name"><%= item.name %></span>
+        <% if (item.isNew) { %>
+        <span class="badge new">NEW</span>
+        <% } %>
+        <% if (item.soldOut) { %>
+        <span class="badge soldout">売り切れ</span>
+        <% } %>
+        <span class="price"><%= item.price %>円</span>
+      </a>
+    </li>
+    <% }) %>
+  </ul>
+</section>
+<% }) %>
